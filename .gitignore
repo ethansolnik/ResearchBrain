@@ -1,0 +1,9 @@
+node_modules/
+dist/
+d1.sql
+.wrangler/
+*.log
+tools/.uploaded
+tools/.synced.json
+__pycache__/
+tools/.umap*.npy

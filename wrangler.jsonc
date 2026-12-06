@@ -1,0 +1,25 @@
+{
+  // Research Brain Worker. Fill in your own D1 id, domain and Cloudflare Access values.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "quantt-brain",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/pdf/*", "/mcp"]
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "brain-db", "database_id": "<your-d1-database-id>" }],
+  "vectorize": [{ "binding": "VEC", "index_name": "brain-q3" }],
+  "r2_buckets": [{ "binding": "PDFS", "bucket_name": "brain-pdfs" }],
+  "ai": { "binding": "AI" },
+  "routes": [{ "pattern": "<your-domain>", "custom_domain": true }],
+  // No workers.dev or preview URLs: the only way in is the custom domain behind Cloudflare Access,
+  // so the Access email header can't be spoofed on another hostname.
+  "workers_dev": false,
+  "preview_urls": false,
+  // /mcp checks the Cloudflare Access token against this team and the "brain" Access application's audience tag (both public values).
+  "vars": { "SITE_URL": "https://<your-domain>", "ACCESS_TEAM": "<your-access-team>", "ACCESS_AUD": "<your-access-app-aud-tag>" },
+  // ADMIN_EMAILS is a secret (wrangler secret put ADMIN_EMAILS), comma-separated.
+  "observability": { "enabled": true }
+}

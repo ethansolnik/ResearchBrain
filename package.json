@@ -1,0 +1,24 @@
+{
+  "name": "research-brain",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "tsc --noEmit && tsc -p tsconfig.worker.json",
+    "deploy": "vite build && wrangler deploy"
+  },
+  "dependencies": {
+    "@embedpdf/pdfium": "^2.15.1",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "embedding-atlas": "0.23.0",
+    "pdfjs-dist": "^6.5.438",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "wrangler": "^4.171.0"
+  }
+}

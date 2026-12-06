@@ -1,0 +1,6 @@
+/* QUANTT look for the vendored Embedding Projector (see index.html header) */
+@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap");
+html, body, vz-projector-app, vz-projector { font-family: Inter, system-ui, sans-serif !important; }
+#appbar { height: 52px !important; font-weight: 500; }
+#appbar .icons { display: none !important; }
+vz-projector { height: calc(100% - 52px) !important; }
